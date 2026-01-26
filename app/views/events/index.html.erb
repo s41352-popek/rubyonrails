@@ -1,0 +1,10 @@
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+  <h1>Grafik Treningów Grupowych</h1>
+  <%= link_to "Dodaj Nowy Trening", new_event_path, style: "background: #28a745; color: white; padding: 10px 20px; border-radius: 5px;" %>
+</div>
+
+<div id="events">
+  <% @events.each do |event| %>
+    <%= render event %>
+  <% end %>
+</div>

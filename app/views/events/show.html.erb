@@ -1,0 +1,55 @@
+<div style="background: #1f1f1f; color: #e0e0e0; padding: 30px; border-radius: 12px; border: 1px solid #333; box-shadow: 0 4px 15px rgba(0,0,0,0.5);">
+  
+  <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #ff4500; padding-bottom: 15px; margin-bottom: 25px;">
+    <h1 style="margin: 0; color: #ff4500; font-size: 2rem;">🏋️ <%= @event.title %></h1>
+    <%= link_to "Powrót do grafiku", events_path, style: "color: #bbb; text-decoration: none; font-size: 0.9rem;" %>
+  </div>
+
+  <div style="margin-bottom: 30px;">
+    <h3 style="color: #888; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 1px;">Opis treningu</h3>
+    <p style="font-size: 1.1rem; line-height: 1.6;"><%= @event.description %></p>
+  </div>
+
+  <hr style="border: 0; border-top: 1px solid #333; margin: 25px 0;">
+
+  <div style="margin-bottom: 30px;">
+    <h3 style="color: #ff4500; margin-bottom: 15px;">🏷️ Typy treningu (HABTM)</h3>
+    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+      <% if @event.categories.any? %>
+        <% @event.categories.each do |category| %>
+          <span style="background: #333; color: #ff4500; border: 1px solid #ff4500; padding: 5px 15px; border-radius: 20px; font-size: 0.9rem;">
+          </span>
+        <% end %>
+      <% else %>
+        <span style="color: #666;">Brak przypisanych kategorii</span>
+      <% end %>
+    </div>
+  </div>
+
+  <div style="margin-bottom: 30px;">
+    <h3 style="color: #ff4500; margin-bottom: 15px;">👥 Zapisani Klubowicze (Through)</h3>
+    <ul style="list-style: none; padding: 0;">
+      <% if @event.attendances.any? %>
+        <% @event.attendances.each do |attendance| %>
+          <li style="background: #262626; margin-bottom: 8px; padding: 12px 20px; border-radius: 8px; display: flex; align-items: center; border: 1px solid #333;">
+            <span style="font-size: 1.2rem; margin-right: 15px;"><%= attendance.status_icon %></span>
+            <strong style="font-size: 1.05rem;"><%= attendance.user.name %></strong>
+            <span style="margin-left: auto; color: #888; font-size: 0.85rem; background: #1a1a1a; padding: 4px 10px; border-radius: 4px;">
+              <%= attendance.status %>
+            </span>
+          </li>
+        <% end %>
+      <% else %>
+        <li style="color: #666; font-style: italic;">Brak zapisanych osób na ten trening.</li>
+      <% end %>
+    </ul>
+  </div>
+
+  <div style="margin-top: 40px; display: flex; gap: 20px;">
+    <%= link_to "✏️ Edytuj trening", edit_event_path(@event), style: "background: #ff4500; color: white; padding: 12px 25px; border-radius: 6px; text-decoration: none; font-weight: bold;" %>
+    
+    <%= button_to "🗑️ Usuń", @event, method: :delete, data: { confirm: "Na pewno?" }, 
+        style: "background: transparent; color: #ff4444; border: 1px solid #ff4444; padding: 10px 20px; border-radius: 6px; cursor: pointer;" %>
+  </div>
+
+</div>
